@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Professional Finance Theme - Wall Street meets Crypto */
+  --color-bg: #0a1628;
+  --color-fg: #e8edf5;
+  --color-accent: #ffd700;
+  --color-accent-hover: #ffed4e;
+  --color-border: rgba(255, 215, 0, 0.2);
+  --color-card: rgba(20, 35, 60, 0.6);
+  --color-muted: #64748b;
+  --border-radius: 0.5rem;
+}
+
+[data-theme="celo"] {
+  --color-bg: #000000;
+  --color-fg: #ffffff;
+  --color-accent: #fbcc5c;
+  --color-accent-hover: #fcd978;
+  --color-border: rgba(251, 204, 92, 0.3);
+  --color-card: rgba(30, 30, 30, 0.8);
+  --color-muted: #a0a0a0;
+  --border-radius: 0.25rem;
+}
+
+[data-theme="solana"] {
+  --color-bg: #1a0b2e;
+  --color-fg: #f0f0f0;
+  --color-accent: #9945ff;
+  --color-accent-hover: #b366ff;
+  --color-border: rgba(153, 69, 255, 0.3);
+  --color-card: rgba(40, 20, 70, 0.7);
+  --color-muted: #b0b0b0;
+  --border-radius: 0.75rem;
+}
+
+[data-theme="base"] {
+  --color-bg: #0052ff;
+  --color-fg: #ffffff;
+  --color-accent: #0052ff;
+  --color-accent-hover: #0066ff;
+  --color-border: rgba(0, 82, 255, 0.3);
+  --color-card: rgba(10, 30, 80, 0.7);
+  --color-muted: #c0c0c0;
+  --border-radius: 0.5rem;
+}
+
+[data-theme="coinbase"] {
+  --color-bg: #0a0b0d;
+  --color-fg: #f4f4f4;
+  --color-accent: #0052ff;
+  --color-accent-hover: #0066ff;
+  --color-border: rgba(0, 82, 255, 0.2);
+  --color-card: rgba(20, 25, 35, 0.8);
+  --color-muted: #9ca3af;
+  --border-radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-bg text-fg;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.03) 0%, transparent 50%);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card backdrop-blur-xl border border-border rounded-lg shadow-xl;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-accent to-accent-hover text-bg px-6 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-accent/20 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-accent text-accent px-6 py-3 rounded-lg font-semibold hover:bg-accent hover:text-bg transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-bg/50 border border-border rounded-lg px-4 py-3 text-fg placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all duration-200;
+  }
+
+  .stat-card {
+    @apply glass-card p-6 hover:border-accent/40 transition-all duration-200;
+  }
+
+  .pool-card {
+    @apply glass-card p-6 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10 transition-all duration-200 cursor-pointer;
+  }
+}
